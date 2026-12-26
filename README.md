@@ -45,6 +45,7 @@ agent-harness/
 ├── .gitignore
 ├── AGENTS.md
 ├── CLAUDE.md
+├── LICENSE
 ├── README.md
 ├── harness.json
 ├── core/
@@ -208,3 +209,7 @@ This command fails closed with a `BLOCKED` status (non-zero exit code) and repor
 3. **`quant` Execution Is Actively `BLOCKED`**: The repository owner requires a **stronger reviewer** for financial mathematics, PnL, funding, liquidation, and risk logic. Keyword scanning on the `TASK:` header line in [scripts/run_contract.py](scripts/run_contract.py) is only a supplemental conservative heuristic; **semantic seam classification remains the responsibility of the coordinator**. Unlocking `quant` execution in the future requires implementing and integrating an owner-approved dedicated `quant` execution path backed by stronger-reviewer proof and tests—**not merely flipping the `execution_enabled` flag** in [core/policy.json](core/policy.json).
 4. **No Sample Application Code or Trading Algorithms**: This repository provides general-purpose engineering harness tooling only and contains no financial formulas, backtest results, or application starter code.
 5. **Coordinator-Owned Selection, Retry Ledger, Doctor Scope & Offline Test Suite**: The harness fetches no quota, polls no runtime quota, selects no worker/model/context automatically, performs no failover or key rotation, and does not enforce the task-wide retry ledger; [scripts/model_policy.py](scripts/model_policy.py) and [scripts/workflow_policy.py](scripts/workflow_policy.py) only resolve `AGY_MODEL`, `WORKFLOW_WORKER`, and `WORKFLOW_CONTEXT` and validate the declarative policy while `upstream_runner` owns runtime context/proof enforcement. Opt-in `WORKFLOW_WORKER=devin` requires safe `devin_worker.py` and `jev_review_gate.py` alongside `run_workflow.py` (plus executable `devin` in live runs, while `agy` remains required for reviewers); existing `doctor` is baseline `agy` tooling only and its `task_execution_ready` does not prove Devin readiness/availability or authorize `devin`. Fresh reviewers and distinct worker/reviewer model names (`swe-1-6-slow`, `claude-opus-5-5-high`, `gemini-4-argon-high`) are independent, not stronger, so `quant` stays `BLOCKED`. **No live Devin generation or benchmarking was performed or validated by this repository's offline test suite**; do not claim runtime availability, measured token savings, or globally proven security.
+
+## License
+
+[MIT](LICENSE)
